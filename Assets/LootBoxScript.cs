@@ -63,46 +63,50 @@ public class LootBoxScript : MonoBehaviour
 
         int randomchestnum = UnityEngine.Random.Range(1, TotalChest);
 
-        if(randomchestnum <= ChanceW)
+        while (true)
         {
-            Debug.Log("Wooden");
-            string randomchest = "Wooden";
-            return randomchest;
-        }
+            if (randomchestnum >= ChanceW)
+            {
+                Debug.Log("Wooden");
+                string randomchest = "Wooden";
+                return randomchest;
+            }
 
-        if (randomchestnum <= ChanceB)
-        {
-            Debug.Log("Bronze");
-            string randomchest = "Bronze";
-            return randomchest;
-        }
+            if (randomchestnum >= ChanceB)
+            {
+                Debug.Log("Bronze");
+                string randomchest = "Bronze";
+                return randomchest;
+            }
 
-        if (randomchestnum <= ChanceS)
-        {
-            Debug.Log("Silver");
-            string randomchest = "Silver";
-            return randomchest;
-        }
+            if (randomchestnum >= ChanceS)
+            {
+                Debug.Log("Silver");
+                string randomchest = "Silver";
+                return randomchest;
+            }
 
-        if (randomchestnum <= ChanceG)
-        {
-            Debug.Log("Gold");
-            string randomchest = "Gold";
-            return randomchest;
-        }
+            if (randomchestnum >= ChanceG)
+            {
+                Debug.Log("Gold");
+                string randomchest = "Gold";
+                return randomchest;
+            }
 
-        if (randomchestnum <= ChanceP)
-        {
-            Debug.Log("Platinum");
-            string randomchest = "Platinum";
-            return randomchest;
-        }
+            if (randomchestnum >= ChanceP)
+            {
+                Debug.Log("Platinum");
+                string randomchest = "Platinum";
+                return randomchest;
+            }
 
-        else
-        {
-            Debug.Log("Error");
-            return "Error";
+            else
+            {
+                Debug.Log("Error");
+                continue;
+            }
         }
+        
 
     }
 
@@ -113,7 +117,11 @@ public class LootBoxScript : MonoBehaviour
         ChestTypeTextActive.SetActive(false);
         RarityTypeTextActive.SetActive(false);
 
-        if (Input.GetKeyDown(KeyCode.Space)) 
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
         {
             string chestType = RandomChest();
             Debug.Log("Chest: " + chestType);
@@ -122,8 +130,9 @@ public class LootBoxScript : MonoBehaviour
 
             //if (Input.GetKeyDown(KeyCode.Space))
             //{
-              
+
             //}
         }
     }
+
 }
